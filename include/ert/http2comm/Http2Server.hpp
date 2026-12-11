@@ -63,6 +63,7 @@ namespace http2comm
 class Http2Server
 {
     std::string server_key_password_{};
+    std::string server_client_ca_file_{};
     // Metric names should be in lowercase and separated by underscores (_).
     // Metric names should start with a letter or an underscore (_).
     // Metric names should be descriptive and meaningful for their purpose.
@@ -200,6 +201,16 @@ public:
     void setServerKeyPassword(const std::string& password)
     {
         server_key_password_ = password;
+    }
+
+    /**
+    * Sets the CA file (PEM) to require and verify client certificates (mutual TLS).
+    * Only used on a secured server (key and certificate given to serve()); empty
+    * (the default) keeps server authentication only.
+    */
+    void setServerClientCaFile(const std::string& caFile)
+    {
+        server_client_ca_file_ = caFile;
     }
 
     /**

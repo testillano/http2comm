@@ -58,7 +58,7 @@ docker run --rm \
 
     g++ -std=c++17 -g -O1 -fsanitize=address -fno-omit-frame-pointer \
       -I/http2comm/include -I/usr/local/include \
-      ${SRCS} /http2comm/src/Http2Connection.cpp \
+      ${SRCS} /http2comm/src/Http2Connection.cpp /http2comm/src/ServerTls.cpp \
       -L/usr/local/lib/ert \
       -lgtest -lgtest_main -lnghttp2_asio -lnghttp2 -lert_logger \
       -lboost_system -lssl -lcrypto -lpthread \

@@ -46,6 +46,7 @@ SOFTWARE.
 #include <ert/tracing/Logger.hpp>
 
 #include <ert/http2comm/Http2Server.hpp>
+#include <ert/http2comm/ServerTls.hpp>
 #include <ert/http2comm/URLFunctions.hpp>
 #include <ert/http2comm/Stream.hpp>
 #include <ert/http2comm/Http.hpp>
@@ -303,18 +304,7 @@ int Http2Server::serve(const std::string &bind_address,
         try
         {
             boost::asio::ssl::context tls(boost::asio::ssl::context::sslv23);
-
-            if (!server_key_password_.empty())
-            {
-                tls.set_password_callback([this](std::size_t, boost::asio::ssl::context_base::password_purpose)
-                {
-                    return server_key_password_;
-                });
-            }
-
-            tls.use_private_key_file(key, boost::asio::ssl::context::pem);
-            tls.use_certificate_chain_file(cert);
-            nghttp2::asio_http2::server::configure_tls_context_easy(ec, tls);
+            configureServerTlsContext(tls, key, cert, server_key_password_, server_client_ca_file_);
             server_.listen_and_serve(ec, tls, bind_address, listen_port, asynchronous);
         }
         catch (const boost::exception &e)
