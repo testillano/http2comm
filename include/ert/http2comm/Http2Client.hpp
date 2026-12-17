@@ -226,7 +226,8 @@ public:
     /**
      * Send request to the server (async)
      *
-     * @param method Request method (POST, GET, PUT, DELETE, HEAD)
+     * @param method Request method (e.g. POST, GET, PUT, DELETE, HEAD, PATCH, OPTIONS). The body is
+     *               not sent for GET, DELETE and HEAD
      * @param path Request uri path including optional query parameters
      * @param body Request body
      * @param headers Request headers
@@ -246,7 +247,8 @@ public:
     /**
      * Send wrapper for asyncSend() which returns a future, so could be used synchronously
      *
-     * @param method Request method (POST, GET, PUT, DELETE, HEAD)
+     * @param method Request method (e.g. POST, GET, PUT, DELETE, HEAD, PATCH, OPTIONS). The body is
+     *               not sent for GET, DELETE and HEAD
      * @param path Request uri path including optional query parameters
      * @param body Request body
      * @param headers Request headers
